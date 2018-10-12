@@ -29,8 +29,16 @@ g++   main.cpp  libxx.a   -o   main    (就是将静态库和 .a 文件放在一
 
 
 > 连接的过程，是一个地址回填的过程。根据main函数地址，重新计算库函数的函数地址。
+* 生成动态库 
+1: g++ -c main.cpp -o main.o  -fPIC 
+2: g++ -shared -o  libxx.so   file1.o  file2.o
+3: 使用动态库
+-l  :用来指定库的名字
+-L  :指定库的路径
+-I: 头文件路径
 
 
+ldd   a.out ;   可执行文件 可以帮助查找可执行文件依赖哪些动态库
 
  
 
